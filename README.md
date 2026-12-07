@@ -59,6 +59,8 @@ the second pass and dropped (DQD creatinine bounds that are never executed). Eve
 
 ## What is new
 
+Upstream reports were filed for 9 projects on 2026-12-07 (see [`OUTREACH.md`](OUTREACH.md)).
+
 Earlier work checks **UCUM syntax** (CIEL QA, OMOP vocabulary issues) or cleans units in a single database
 (DQD, MIMIC). As far as we could find, no published, reproducible study has checked the **semantics** across
 projects: whether the stated unit, the conversion factor and the reference range agree with each other, with
