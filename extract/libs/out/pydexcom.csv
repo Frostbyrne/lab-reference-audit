@@ -1,0 +1,2 @@
+source,artifact,item_id,name,loinc,kind,sex,age_low,age_high,unit,low,high,factor_from,factor_to,factor,raw,note
+pydexcom@3447aa0,https://github.com/gagebenne/pydexcom/blob/3447aa0809888439ab148df56bf3fed035e79471/pydexcom/const.py#L98,MMOL_L_CONVERSION_FACTOR,glucose,,factor,,,,mmol/L,,,mg/dL,mmol/L,0.0555,MMOL_L_CONVERSION_FACTOR: float = 0.0555,

@@ -1,0 +1,2 @@
+source,artifact,item_id,name,loinc,kind,sex,age_low,age_high,unit,low,high,factor_from,factor_to,factor,raw,note
+cgm-remote-monitor@c6a0d8e,https://github.com/nightscout/cgm-remote-monitor/blob/c6a0d8ed65637bc90d3090e6e7a0f752041c57fd/lib/constants.json#L10,MMOL_TO_MGDL,glucose,,factor,,,,mg/dL,,,mmol/L,mg/dL,18.01559,"""MMOL_TO_MGDL"": 18.01559,",lib/units.js divides by it for mg/dL->mmol/L

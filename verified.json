@@ -1,0 +1,20 @@
+[
+ {"target":"labNorm (R, CRAN 1.0.1 and GitHub main)","sev":"high","what":"Total protein and total globulin g/L→g/dL use 10·x (should be 0.1·x): 70 g/L becomes 700 g/dL","impact":"Every SI-unit value normalises to the extreme top quantile"},
+ {"target":"labNorm","sev":"high","what":"Transferrin mg/mL and g/L→mg/dL use 0.01·x (should be 100·x), a 10⁴× error","impact":"Every value lands at the bottom quantile"},
+ {"target":"labNorm","sev":"high","what":"Hematocrit L/L and 'ratio units'→% use x (should be 100·x)","impact":"0.42 L/L is read as 0.42 %"},
+ {"target":"labNorm (CRAN 1.0.1 only)","sev":"high","what":"HbA1c mmol/mol→% is 10.929·(x−2.15), the inverse formula: 53 mmol/mol becomes 556 %","impact":"Fixed on GitHub in 2023 but never released to CRAN"},
+ {"target":"labNorm","sev":"medium","what":"Estradiol default-unit conversion is the constant 1, and it is applied in mixed-unit input","impact":"Every pmol/L estradiol value becomes 1 pmol/L"},
+ {"target":"OpenMRS CIEL dictionary (via OCL; shipped in O3 RefApp, Bahmni, PIH)","sev":"high","what":"Platelets (729) unit 10^3/mL with normal range 134–419; the numbers are 10^3/µL","impact":"Read literally, normal counts are 1000× too low"},
+ {"target":"CIEL","sev":"medium","what":"Serum sodium (1132) normal range 142–151 mmol/L","impact":"Normal sodium 135–141 is flagged low; 146–151 is not flagged"},
+ {"target":"CIEL / PIH","sev":"medium","what":"'Serum calcium (mmol/L)' (166038; LOINC 2000-8, total Ca) normal range 1.1–1.4, the ionized-calcium interval","impact":"Every normal total calcium is flagged high, and hypocalcaemia is flagged high too"},
+ {"target":"CIEL","sev":"medium","what":"Total T3 (161503, LOINC 3053-6) normal range 0.2–0.5 mcg/L (expected about 0.8–2.0)","impact":"Normal T3 is flagged high"},
+ {"target":"CIEL","sev":"low","what":"TSH (161505) in mcg/L; T4 (161504) and urine glucose (159733) mass units mapped SAME-AS moles/volume LOINC codes; PIH RDW-CV mapped to RDW-SD","impact":"Wrong scale on export"},
+ {"target":"ricu (R, CRAN 0.6.3 = main)","sev":"medium","what":"eICU magnesium mEq/L→mg/dL divides by 1.215 instead of multiplying","impact":"2.0 mEq/L becomes 1.65 instead of 2.43 mg/dL (false hypomagnesaemia), for sites reporting mEq/L"},
+ {"target":"N3C Data-Ingestion-and-Harmonization","sev":"medium","what":"D-dimer FEU concept: the DDU→FEU factor 1.74 is applied to values already in FEU (L232, L242)","impact":"D-dimer overstated 1.74×; false positives at the 0.5 mg/L FEU cut-off"},
+ {"target":"loinc_unit_harmonization","sev":"medium","what":"Inverted multipliers: µg/g→mg/g ×1000 and IU/mL→mIU/mL ×0.001","impact":"10⁶× errors; mitigated by range gating"},
+ {"target":"OpenELIS Global 2 (dbInit seed)","sev":"medium","what":"Male MCH normal range 0.05–0.2 pg (female 25.6–32.2); female RBC 4.8–5.5 ×10⁶/µL","impact":"Every male MCH is flagged abnormal; many healthy women are flagged low for RBC"},
+ {"target":"MedCalc-Bench (LLM clinical-calculation benchmark)","sev":"medium","what":"Glasgow-Blatchford Hb mmol/L→g/dL uses the tetramer molar mass (4× error); Child-Pugh bilirubin molar mass 548.66 (should be 584.66); triglyceride 861.338","impact":"mmol/L Hb overstated 4×, masking anaemia in the score; LDL ground truth up to about 2.4% off"},
+ {"target":"OHDSI Data Quality Dashboard v2.9.1","sev":"low","what":"Allowed-unit lists accept picogram for MCHC and IU/L for urate and for HbA1c [mass/volume]","impact":"Mis-mapped records pass the unit check"},
+ {"target":"Synthea","sev":"low","what":"NT-proBNP generated at 1–2 pg/mL in heart/cardiac_labs (bilirubin 6–15 mg/dL and hs-TnI 0–0.04 pg/mL are already tracked in #1737 / PR #1747)","impact":"Synthetic data contradicts the module's own thresholds"},
+ {"target":"HL7 FHIR core examples","sev":"low","what":"HDL/LDL in mmol/L under mass-concentration LOINCs; ionized-calcium LOINC 13959-2 on corrected total calcium 2.25–2.65; f005 Hb range 7.5–10 labelled g/dL (mmol/L numbers)","impact":"Templates that implementers copy"}
+]

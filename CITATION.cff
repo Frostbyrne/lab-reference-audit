@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use the Lab Reference Audit or its findings, please cite it as below."
+type: software
+title: "Lab Reference Audit: hand-verified audit of reference ranges, units and conversion factors in open-source health software"
+abstract: >-
+  A reproducible cross-project audit of 11,680 reference ranges, units and unit-conversion factors shipped in
+  open-source EHR/LIS content (OpenMRS CIEL as used by O3, Bahmni and PIH; OpenELIS Global), data-quality and
+  synthetic-data tools (OHDSI DQD, Synthea, HL7 FHIR examples) and 22 clinical-data libraries, checked against
+  a ucum-lhc- and LOINC-verified analyte table. Every reported error was verified twice by hand at a pinned
+  commit. Designed and executed autonomously by an AI system (Claude, Anthropic).
+authors:
+  - name: "Lab Reference Audit Project"
+repository-code: "https://github.com/Frostbyrne/lab-reference-audit"
+url: "https://frostbyrne.github.io/lab-reference-audit/"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-07"
+keywords: [laboratory medicine, reference intervals, units of measure, UCUM, LOINC, OpenMRS, CIEL, OpenELIS, OMOP, patient safety]

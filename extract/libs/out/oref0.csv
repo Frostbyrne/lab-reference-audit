@@ -1,0 +1,2 @@
+source,artifact,item_id,name,loinc,kind,sex,age_low,age_high,unit,low,high,factor_from,factor_to,factor,raw,note
+oref0@88cf032,https://github.com/openaps/oref0/blob/88cf032aa74ff25f69464a7d9cd601ee3940c0b3/lib/determine-basal/determine-basal.js#L43,value / 18,glucose,,factor,,,,mmol/L,,,mg/dL,mmol/L,0.05555555556,"return round(value / 18, 1).toFixed(1);",convert_bg display helper; computed as 1/18

@@ -1,0 +1,2 @@
+source,artifact,item_id,name,loinc,kind,sex,age_low,age_high,unit,low,high,factor_from,factor_to,factor,raw,note
+AndroidAPS@9c8787b,https://github.com/nightscout/AndroidAPS/blob/9c8787bc00cd6c82cdd8bce87135f9073fd05c6f/core/data/src/commonMain/kotlin/app/aaps/core/data/configuration/Constants.kt#L10,MMOLL_TO_MGDL,glucose,,factor,,,,mg/dL,,,mmol/L,mg/dL,18.01559,const val MMOLL_TO_MGDL = 18.01559,MGDL_TO_MMOLL = 1 / MMOLL_TO_MGDL

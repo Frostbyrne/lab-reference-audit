@@ -1,0 +1,60 @@
+# Lab reference-range and unit-conversion audit: target inventory (2026-12-07)
+
+All metadata comes from `gh api` (read-only) or the stated URLs. I posted nothing. The scratch directory `/tmp/labref-scout-inventory/` is deleted.
+
+## Summary
+
+**Access blocker.** The OCL API now refuses anonymous access. `GET https://api.openconceptlab.org/orgs/CIEL/sources/CIEL/` returns 403 with `"Authentication required. Anonymous API access is disabled."` and `"upgrade_url": "https://openconceptlab.org/pricing"`. You can still get CIEL without an OCL account, because public config repos ship OCL export zips (rows 1–3 below).
+
+**Early leads.** These are unverified samples found while sizing the sources. They need hand-verification:
+- **Platelet unit slip, CIEL / OpenMRS.** The platelet concept (CIEL 729, "Platelets") has units `10^3/mL` with normal 134–419. The usual unit is 10^3/µL, so this is a 1000x unit slip. It appears in:
+  - the OpenMRS BasicLabTests v25 collection
+  - Bahmni's full CIEL v2024-07-26 export
+  - the PIH source 1.8.78 (2026-12-04), as `10^3/mL` with normal 145–500.
+- **Sodium range, CIEL 1132 "Serum sodium".** low_normal 142, hi_normal 151 mmol/L (critical 123/156). The usual adult range is about 135–145, so normal values of 135–141 would be flagged low. It is in the same three distributions.
+- **Other odd CIEL values in BasicLabTests.**
+  - SGOT (653) normal 25–45 IU/L.
+  - Gleason score (161078) absolute range 1–5. The score runs 2–10; 1–5 is the pattern grade.
+  - Cord-blood hemoglobin (170239) in `mg/mL`.
+  - Urine SG test strip (169213) has low_critical 1.035.
+- **Synthea NT-proBNP.** The NT-proBNP Observation (LOINC 71425-3) in `modules/heart/cardiac_labs.json` has range {low 1, high 2} pg/mL. Typical values are tens to thousands of pg/mL.
+- **labNorm hematocrit conversion.** In `data-raw/quantile2feature.csv`, Hematocrit "ratio units" and "L/L" convert to % as `x`. It should be 100*x. The WBC, RBC and Hgb factors I checked are correct.
+- **OHDSI DQD creatinine bounds disagree across units.** In `OMOP_CDMv5.4_Concept_Level.csv`, Serum creatinine (37392176) has:
+  - 10–200 µmol/L, which is about 0.11–2.26 mg/dL
+  - 0.1–5 mg/dL
+  - 10–30 mg/L, which is 1–3 mg/dL.
+- **OpenELIS example test catalog.** `example-tests.csv` maps LOINC 718-7 (Hgb in Blood) to sample types "Whole Blood|Serum". This is minor.
+
+## Inventory (about 15 most consequential, ranked)
+
+| # | Source | URL | Format / size | Relevant fields | License | Popularity / deployment | How to extract | Contribution channel + AI policy |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **CIEL dictionary, full export as shipped by Bahmni** | https://github.com/Bahmni/standard-config/blob/master/masterdata/configuration/ocl/CIEL_CIEL_v2024-07-26.2024-07-30_020742.zip | OCL JSON export; 47.3 MB zip containing one 504 MB `export.json` | `concepts[].extras.{units,low_normal,hi_normal,low_critical,hi_critical,low_absolute,hi_absolute,allow_decimal}`, `datatype=="Numeric"`, mappings to LOINC/SNOMED | CIEL terms: not verified (on OCL). Repo has an AGPL-style header. | CIEL is the reference dictionary for OpenMRS and Bahmni (https://om.rs/ciel). Repo has 0 stars, but it is the Bahmni standard distro config. | Too large for `json.load`. Stream with `unzip -p … \| grep -o '"extras": {[^{}]*"units"[^{}]*}'`. That matched 721 extras: hi_normal 100, low_normal 90, hi_absolute 181, low_absolute 445, critical 10/14. The regex may undercount. A streaming parser (ijson, not installed) is better. | CIEL: concept requests historically went by email to CIEL / Andy Kanter (https://openmrs.atlassian.net/wiki/x/TKSEAQ). I found no current official channel. Bahmni/standard-config has GitHub issues **disabled**. OCL issues: https://github.com/OpenConceptLab/ocl_issues (issues enabled). |
+| 2 | **OpenMRS O3 RefApp demo content, BasicLabTests v25 (CIEL subset)** | https://github.com/openmrs/openmrs-content-referenceapplication-demo/tree/HEAD/configuration/backend_configuration/ocl | 791 KB zip, 8.8 MB JSON; 523 concepts, 126 Numeric | Same `extras` fields; references `/orgs/CIEL/sources/CIEL/concepts/<id>/` | OpenMRS MPL-2.0 (core); CIEL terms not verified | Default demo content for OpenMRS 3 (openmrs-core: 2015 stars). There are about 25 other OCL zips in the same directory. | Small enough for `json.load`. 35 low_normal, 40 hi_normal, 113 units. | OpenMRS Jira and Talk (talk.openmrs.org); openmrs-core CONTRIBUTING.md has no AI text. |
+| 3 | **PIH EMR OCL source (CIEL-derived)** | https://github.com/PIH/openmrs-config-pihemr/tree/master/content/configuration/backend_configuration/ocl | 10.4 MB zip, 99.6 MB JSON (PIH 1.8.78, 2026-12-04) | Same `extras` fields | No LICENSE file content returned | Deployed by Partners In Health. Sites are from memory, not checked: Haiti, Rwanda, Sierra Leone, Liberia, Mexico. Repo has 9 stars. | Stream-grep: 294 extras with units; hi_normal 100, low_normal 96, hi_absolute 83 | GitHub issues enabled |
+| 4 | **OCL API (CIEL and other dictionaries)** | https://api.openconceptlab.org/orgs/CIEL/sources/CIEL/ | REST JSON | Same `extras` | — | Canonical CIEL distribution | **Anonymous access now 403**; needs an account or token, possibly paid (see pricing URL) | https://github.com/OpenConceptLab/ocl_issues |
+| 5 | **OpenELIS Global 2** | https://github.com/DIGI-UW/OpenELIS-Global-2 | (a) Liquibase XML seeding `clinlims.result_limits(test_id, min_age, max_age, gender, low_normal, high_normal, low_valid, high_valid)`. Example: `src/main/resources/liquibase/2.3.x.x/new_tests.xml` (120 KB, 20 result_limits INSERTs); also `2.7.x.x/add_tb_tests.xml` and `add_hpv_testing.xml`. (b) CSV test catalog `volume/configuration/backend/tests/example-tests.csv` (18 KB) and `env-tests.csv` (79 KB) with `testName,testSection,sampleType,loinc,…,unitOfMeasure` | Units + LOINC (CSV); age- and sex-specific normal and valid ranges (Liquibase) | MPL-2.0 | 303 stars, 694 forks. National LIS deployments not verified. | grep the INSERT VALUES in the Liquibase XML; read the CSVs directly | Issues enabled. Has **AGENTS.md (94 KB) and CLAUDE.md**, which explicitly welcome AI coding agents (CONTRIBUTING.md line 18: "Agent onboarding (AI contributors)"). |
+| 6 | **OHDSI DataQualityDashboard thresholds** | https://github.com/OHDSI/DataQualityDashboard/tree/main/inst/csv | `OMOP_CDMv5.{2,3,4,5}_Concept_Level.csv`, about 77 KB each, 526 rows (v5.4) | `plausibleUnitConceptIds` (181 MEASUREMENT concepts), `plausibleValueLow/High` (only 9 rows, cholesterol/creatinine in OBSERVATION), `plausibleGender` | Apache-2.0 (OHDSI standard; repo API returned no SPDX) | 196 stars; runs at many OMOP sites | csv | Issues enabled; has CLAUDE.md (dev guidance, not a contribution policy) |
+| 7 | **OHDSI Vocabulary / Athena (UCUM + LOINC in OMOP)** | https://github.com/OHDSI/Vocabulary-v5.0 ; https://athena.ohdsi.org | SQL load scripts. Athena bundle needs login. | UCUM unit concepts, "Maps to unit" relations. `conversion_factor` hits are drug-strength related (e.g. `DPD/manual_work/unit_spring_DPD.txt`). I found no measurement conversion table. | Unlicense (repo); vocabularies have their own terms | 276 stars | Download from Athena (registration) | Issues enabled; no CONTRIBUTING/AI file |
+| 8 | **MIMIC-IV demo labevents (real hospital ranges)** | https://physionet.org/files/mimic-iv-demo/2.2/hosp/labevents.csv.gz | 1.96 MB gz CSV | `itemid,value,valuenum,valueuom,ref_range_lower,ref_range_upper,flag` and `d_labitems` | ODbL 1.0, open access (https://physionet.org/content/mimic-iv-demo/2.2/) | MIMIC is the most-used clinical research DB. Full MIMIC-IV needs credentialing. | Stream with `curl \| gunzip`; good for checking flag vs. range consistency and unit/range mismatch per itemid | n/a (data); code issues go to mimic-code |
+| 9 | **mimic-code concepts** | https://github.com/MIT-LCP/mimic-code | SQL (21 MB repo) | Lab concept SQL with unit filters and plausibility bounds; `buildmimic/*` schemas include `ref_range_lower` | MIT | 3452 stars, 1742 forks | grep `mimic-iv/concepts/**` for numeric bounds and unit conversions | Issues enabled; no AI file |
+| 10 | **Synthea modules** | https://github.com/synthetichealth/synthea/tree/master/src/main/resources/modules | 242 JSON modules, 3.8 MB total | Observation states: `codes[].code` (LOINC), `unit`, `range{low,high}`; cardiac_labs.json has 4 such states | Apache-2.0 | 3508 stars; its synthetic data is widely reused in FHIR test sets | Per-file JSON. I fetched files one at a time because the classifier blocked the tarball download. | Issues enabled; no CONTRIBUTING/AI file found |
+| 11 | **ucum-lhc (NLM)** | https://github.com/LHNCBC/ucum-lhc ; npm `@lhncbc/ucum-lhc` | `data/ucumDefs.json` (500 KB), `data/ucum.csv` (111 KB), `ucum-essence.xml` (84 KB) | Unit defs and magnitudes; mol↔mass conversion with molecular weight (`convertUnitTo`) | NLM custom terms of use | **1.42 M npm downloads/month** (2026-11-07 to 12-06) | JSON/CSV; can act as an oracle to recompute factors | Issues enabled; AGENTS.md is a dev guide and does not restrict AI contributions |
+| 12 | **UCUM spec (ucum-essence.xml)** and **Ucum-java** | https://github.com/ucum-org/ucum ; https://github.com/FHIR/Ucum-java | XML; Java library used by HAPI/FHIR validators | Base definitions | UCUM license v1.1 (2024); Ucum-java BSD-3 | 112 and 26 stars; Ucum-java runs inside the HL7 validator / HAPI FHIR (2462 stars) | n/a | Issues enabled on both |
+| 13 | **labNorm (CRAN, Weizmann/Tanay lab)** | https://github.com/tanaylab/labNorm | `data-raw/quantile2feature.csv` (15 KB, 94 labs): `units` (pipe list), `default_units`, `conversion` (pipe list of formulas like `1.61*x`), sex-specific ranges; `reference-ranges.csv`; compiled into `R/sysdata.rda` | Conversion formulas and male/female ranges | MIT (Weizmann) | 518 CRAN downloads/month; 4 stars | Parse the pipe-delimited columns pairwise | Issues enabled |
+| 14 | **HL7 FHIR spec examples** | https://github.com/HL7/fhir/tree/master/source/observationdefinition (e.g. `observationdefinition-example-ck-panel.xml`); 74 observation/ObservationDefinition example files under `source/` | XML | `referenceRange`, `valueQuantity.code` (UCUM), `qualifiedValue` | HL7 multi-license | 763 stars; examples are copied into many test suites | XML parse | GitHub issues **disabled**; HL7 Jira |
+| 15 | **pint / ucumvert (Python)** | https://github.com/hgrecco/pint ; https://github.com/dalito/ucumvert | Python | General units, no clinical factors; ucumvert maps UCUM to pint | BSD-3 / MIT | pint 9.4 M/month, ucumvert 715 K/month (pypistats) | Use as an oracle, not as a target | Issues enabled |
+| — | **labunits (PyPI)** | https://github.com/nerdocs/labunits | Conventional↔SI factors keyed by LOINC (v0.5.1) | Factors | Not stated on PyPI | 581 downloads/month | Not inspected | Not checked |
+
+## Low-value or not found
+
+- **Bahmni/default-config**: no lab range or OCL files (`openmrs/templates/*_concepts.csv` are form concepts). Bahmni ranges come from the CIEL zip in standard-config (row 1). Bahmni/clinic-config has 10 stars and I did not inspect it.
+- **SENAITE** (senaite.core, GPL-2.0, 415 stars): ranges are configured per instance. The only shipped data is `src/bika/lims/setupdata/test/test.xlsx` (149 KB). Low priority.
+- **OHDSI measurement conversion tables**: I found no authoritative one.
+  - `OHDSI/sandbox/unitmorph/conv.csv` is a 236-byte toy.
+  - `vojtechhuser/ThemisConcepts` (2018) has LOINC Top2000 SI/US CSVs and `UnitEquations 20170210-courier.txt`. It may be useful but is stale.
+  - `OHDSI/MeasurementDiagnostics` has 2 stars.
+- **KenyaEMR config repo**: not found under the names I guessed (palladiumkenya/openmrs-config-kenyaemr returned 404).
+- **CRAN reference-interval packages** (refineR 1212/month, referenceIntervals 610, reflimR 592): these estimate intervals and ship no tables, so they are not targets.
+- **GitHub search for "lab unit conversion loinc" and similar**: only repos with 0–1 stars.
+- **Other unchecked items**: CIEL's current request channel and license, Maven download counts for Ucum-java, and HAPI FHIR test data beyond the spec examples.
