@@ -7,6 +7,8 @@ Policy: one report per target project and root cause, filed only for findings co
 | Date | Where | Findings | URL |
 |---|---|---|---|
 | 2026-12-07 | tanaylab/labNorm | Total protein/globulin, transferrin, hematocrit, estradiol conversions; HbA1c fix unreleased on CRAN | https://github.com/tanaylab/labNorm/issues/15 |
+| 2026-12-08 | tanaylab/labNorm | **FIXED**: all five points fixed on main in #16 (4862da3, verified); maintainer also fixed B12 and vitamin D reference ranges they found; CRAN 1.0.4 pending. Thank-you posted | https://github.com/tanaylab/labNorm/pull/16 |
+| 2026-12-08 | DIGI-UW/OpenELIS-Global-2 #5436 | Contributor palakv07 asked about ranges, LOINC and migration; answered (seed-file-consistent ranges, remove the DO LOINC, migration choice deferred to maintainers) | https://github.com/DIGI-UW/OpenELIS-Global-2/issues/5436#issuecomment-7511925451 |
 | 2026-12-07 | eth-mds/ricu | eICU magnesium mEq/L→mg/dL direction | https://github.com/eth-mds/ricu/issues/81 |
 | 2026-12-07 | N3C Data-Ingestion-and-Harmonization | D-dimer FEU ×1.74 | https://github.com/National-Clinical-Cohort-Collaborative/Data-Ingestion-and-Harmonization/issues/136 |
 | 2026-12-07 | MedCalc-Bench-Verified (maintained successor of ncbi-nlp/MedCalc-Bench) | Hb tetramer molar mass, TG molar mass; legacy bilirubin note | https://github.com/nikhilk7153/MedCalc-Bench-Verified/issues/8 |

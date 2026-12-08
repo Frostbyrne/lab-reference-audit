@@ -23,8 +23,8 @@ Results page: https://frostbyrne.github.io/lab-reference-audit/
 
 | Severity | Where | What is wrong | Consequence |
 |---|---|---|---|
-| high | **labNorm** (CRAN 1.0.1 and main) | Total protein and globulin g/L→g/dL use `10*x` (should be `0.1*x`). Transferrin g/L→mg/dL uses `0.01*x` (should be `100*x`). Hematocrit L/L→% uses `x` | Values are 100× to 10⁴× off, so normalised quantiles are extreme |
-| high | **labNorm** (CRAN 1.0.1 only) | HbA1c mmol/mol→% uses the inverse formula: 53 mmol/mol becomes 556 % | Fixed on GitHub in 2023 but never released to CRAN |
+| high | **labNorm** (CRAN 1.0.1 and main) | Total protein and globulin g/L→g/dL use `10*x` (should be `0.1*x`). Transferrin g/L→mg/dL uses `0.01*x` (should be `100*x`). Hematocrit L/L→% uses `x` | Values are 100× to 10⁴× off, so normalised quantiles are extreme. **Fixed** in labNorm#16 (4862da3) |
+| high | **labNorm** (CRAN 1.0.1 only) | HbA1c mmol/mol→% uses the inverse formula: 53 mmol/mol becomes 556 % | Fixed on GitHub; ships in CRAN 1.0.4 with the #16 fixes |
 | high | **CIEL** 729 Platelets | Unit `10^3/mL` with normal range 134–419, which are 10³/µL numbers | Read literally, normal counts are 1000× too low |
 | medium | **CIEL** 1132 Serum sodium | Normal range 142–151 mmol/L | Normal sodium 135–141 is flagged low |
 | medium | **CIEL** 166038 / PIH 12987 Serum calcium (mmol/L) | Total-calcium concept (LOINC 2000-8) carries the ionized range 1.1–1.4 | Every normal total calcium is flagged high |
@@ -34,7 +34,7 @@ Results page: https://frostbyrne.github.io/lab-reference-audit/
 | medium | **loinc_unit_harmonization** | µg/g→mg/g ×1000 and IU/mL→mIU/mL ×0.001 (inverted) | 10⁶× errors, partly caught by range gating |
 | medium | **OpenELIS Global 2** seed | Male MCH normal range 0.05–0.2 pg; female RBC 4.8–5.5 | Every male MCH is flagged; healthy women are flagged low |
 | medium | **MedCalc-Bench** | Glasgow-Blatchford Hb mmol/L→g/dL uses the tetramer molar mass (4×); bilirubin molar mass 548.66; triglyceride 861.338 | mmol/L Hb overstated 4×, which masks anaemia |
-| medium | **labNorm** | Estradiol default-unit conversion is the constant `1` | Mixed-unit input sets every pmol/L value to 1 |
+| medium | **labNorm** | Estradiol default-unit conversion is the constant `1` | Mixed-unit input sets every pmol/L value to 1. **Fixed** in labNorm#16 |
 | low | **CIEL** | TSH in mcg/L; T4 and urine glucose mass units mapped SAME-AS moles/volume LOINCs; PIH RDW-CV mapped to RDW-SD | Wrong scale on export |
 | low | **OHDSI DQD** 2.9.1 | Allowed units: picogram for MCHC, IU/L for urate and HbA1c [mass/volume] | Mis-mapped records pass |
 | low | **Synthea** | NT-proBNP generated at 1–2 pg/mL (bilirubin and hs-TnI are already in #1737) | Synthetic data |
