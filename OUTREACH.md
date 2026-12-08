@@ -13,6 +13,7 @@ Policy: one report per target project and root cause, filed only for findings co
 | 2026-12-07 | PrecisionHealthIntelligence/loinc_unit_harmonization | Inverted multipliers L111, L181 (L207 as a note) | https://github.com/PrecisionHealthIntelligence/loinc_unit_harmonization/issues/2 |
 | 2026-12-07 | DIGI-UW/OpenELIS-Global-2 | Male MCH range, female RBC range, Dissolved Oxygen LOINC | https://github.com/DIGI-UW/OpenELIS-Global-2/issues/5436 |
 | 2026-12-07 | OHDSI/DataQualityDashboard | plausibleUnitConceptIds: pg for MCHC, IU/L for urate and HbA1c | https://github.com/OHDSI/DataQualityDashboard/issues/725 |
+| 2026-12-07 | OHDSI/DataQualityDashboard PR | Maintainer (katy-sadowski) confirmed #725, asked to also drop mmol/mol from HbA1c [Mass/volume] and invited a PR; fix PR opened against develop | https://github.com/OHDSI/DataQualityDashboard/pull/727 |
 | 2026-12-07 | synthetichealth/synthea | NT-proBNP 1–2 pg/mL (bilirubin and hs-TnI not re-filed: #1737 / PR #1747) | https://github.com/synthetichealth/synthea/issues/1818 |
 | 2026-12-07 | OpenConceptLab/ocl_issues (CIEL's central tracker) | CIEL 729, 1132, 166038, 161503, 161505, 161504, 159733; PIH copies | https://github.com/OpenConceptLab/ocl_issues/issues/3121 |
 
