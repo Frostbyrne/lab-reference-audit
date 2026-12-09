@@ -1,5 +1,7 @@
 # Lab Reference Audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011710.svg)](https://doi.org/10.5281/zenodo.25011710)
+
 **Do the reference ranges, units and conversion factors shipped in open-source health software match the laboratory facts?**
 
 Open-source EHRs, lab information systems and clinical-data pipelines ship their own reference ranges, units
