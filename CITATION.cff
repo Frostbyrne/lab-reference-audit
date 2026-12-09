@@ -16,3 +16,4 @@ license: MIT
 version: 1.0.0
 date-released: "2026-12-07"
 keywords: [laboratory medicine, reference intervals, units of measure, UCUM, LOINC, OpenMRS, CIEL, OpenELIS, OMOP, patient safety]
+doi: "10.5281/zenodo.25011710"
