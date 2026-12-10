@@ -73,4 +73,4 @@ Search Jira first for 13959-2, f005 and lipid mmol. The full text is in `drafts/
     
     Implementers often copy these files as templates and validators use them as test fixtures, so they should be internally consistent.
     
-    Found by an independent audit (https://github.com/Frostbyrne/lab-reference-audit); prepared by an AI system (Claude, Anthropic) and hand-verified.
+    Found by an independent audit (https://github.com/Frostbyrne/lab-reference-audit); prepared by an AI system (Claude, Anthropic) and hand-verified.| 2026-12-10 | synthea#1818: contributor krrishapatel offered a fix and asked normal vs elevated; replied once (MI context; 1-2 likely ng/mL, so 200-2000 likely intended; maintainers decide) | replied |
