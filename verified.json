@@ -81,7 +81,7 @@
   "target": "OpenELIS Global 2 (dbInit seed)",
   "sev": "medium",
   "what": "Male MCH normal range 0.05–0.2 pg (female 25.6–32.2); female RBC 4.8–5.5 ×10⁶/µL",
-  "impact": "Every male MCH is flagged abnormal; many healthy women are flagged low for RBC"
+  "impact": "Every male MCH is flagged abnormal; many healthy women are flagged low for RBC — FIXED upstream by PR #5567 (merged 2026-12-30)"
  },
  {
   "target": "MedCalc-Bench (LLM clinical-calculation benchmark)",

@@ -75,3 +75,4 @@ Search Jira first for 13959-2, f005 and lipid mmol. The full text is in `drafts/
     
     Found by an independent audit (https://github.com/Frostbyrne/lab-reference-audit); prepared by an AI system (Claude, Anthropic) and hand-verified.| 2026-12-10 | synthea#1818: contributor krrishapatel offered a fix and asked normal vs elevated; replied once (MI context; 1-2 likely ng/mL, so 200-2000 likely intended; maintainers decide) | replied |
 | 2026-12-26 | OHDSI/DataQualityDashboard PR #727 | No review yet (only codecov). Plan: one polite ping after 2026-01-02 | waiting |
+| 2026-12-30 | DIGI-UW/OpenELIS-Global-2#5436 | FIXED by PR #5567 (merged 2026-12-30): hematology ranges (male MCH, female RBC) and the Dissolved Oxygen LOINC | fixed upstream |
